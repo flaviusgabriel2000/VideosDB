@@ -1,38 +1,26 @@
-// Usturoi Flavius-Gabriel, 324CD
 // VideosDB
 
+COMMANDS -  In the solver package there is the User class that holds data about
+	    a certain user (parsed using the existing classes in the project),
+	    but also additional information, such as two Maps that hold the
+	    movies/series for which this User has provided a rating, the number
+	    of ratings given by him, etc. Also, here are the implementations of
+	    the commands that the user can execute (Favorite, View, Rating);
 
-        Ideea generala in vederea rezolvarii temei a fost impartirea in clase
-a codului meu, fiecare clasa ocupandu-se de o parte din cerintele temei. Aces-
-tea au fost la randul lor introduse intr-un pachet numit solver unde se afla
-practic toata implementarea. De asemenea, in clasa Utils se pot gasi cateva
-metode statice utile in rezolvarea problemelor, evitarea duplicarii codului etc.
+QUERY     - This part of the project was implemented in a class called Query from
+	    the solver.actions package. This is also used by a helper class Actor
+	    with which queries for actors can be solved. Most of the methods in
+	    the class use the methods implemented in Utils to get different object
+	    references, sort lists, etc.
 
-                        REZOLVAREA TASKURILOR
+RECOMMENDATIONS - The class that handles this part is Recommendation from the
+		  solver.actions package. It uses another helper class,
+		  GenrePopularity, for Premium user tasks. All action types
+		  (Query and Recommendation) take the necessary information
+		  from the Movie and Serial classes (e.g. video ratings),
+		  located in the solver.video package.
 
-COMENZILE - In pachetul solver se afla clasa User care retine date despre un
-            anumit utilizator (parsate cu ajutorul claselor deja oferite in
-            tema), dar si informatii suplimentare, precum doua Map-uri care
-            retin filmele/serialele pentru care acest User a oferit rating,
-            numarul de rating-uri date de el etc. De asemenea, tot aici se
-            afla implementarile comenzilor pe care utilizatorul le poate
-            executa (Favorite, View, Rating);
-
-QUERY     - Aceasta parte a temei a fost implementata in cadrul unei clase
-            numite Query din pachetul solver.actions. Aceasta se mai folo-
-            seste de o clasa helper Actor cu ajutorul careia pot fi rezolva-
-            te query-urile destinate actorilor. Majoritatea metodelor din
-            clasa se folosesc de metodele implementate in Utils pentru a
-            putea obtine diferite referinte la obiecte, a sorta liste etc.
-
-RECOMANDARI - Clasa care se ocupa de rezolvarea acestei parti e Recommendation
-              din pachetul solver.actions. Se foloseste de o alta clasa helper
-              GenrePopularity pentru task-urile utilizatorilor Premium. Toate
-              tipurile de actiuni (Query si Recommendation) preiau informatii
-              necesare din clasele Movie si Serial (de exemplu ratingul video-
-              urilor), aflate in pachetul solver.video.
-
-        Majoritatea metodelor implementate in clasele de baza returneaza un
-JSONObject, fiind necesar in Main pentru a putea scrie in fisierele de output.
-De asemenea, tot in Main se afla punctul de intrare in rezolvarea temei, citin-
-du-se actiuni si in functie de tipul lor se apeleaza metoda corespunzatoare.
+        Most methods implemented in the base classes return a JSONObject, which is
+necessary in Main to be able to write to the output files. Also, Main is the entry
+point for solving the task, reading actions and calling the appropriate method
+depending on their type.
